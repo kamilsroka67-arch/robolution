@@ -99,6 +99,77 @@
       border: 1px solid var(--border);
     }
 
+    .company-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .company-row:last-child { border-bottom: none; }
+    .company-key {
+      font-size: 12px;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .company-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vehicle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .vehicle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vehicle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .vehicle-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .plate-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
     .timer-box { text-align: center; padding: 18px 14px; }
     .timer-status { font-size: 13px; font-weight: 600; color: var(--secondary); margin-bottom: 4px; }
     .timer-display {
@@ -127,7 +198,7 @@
     .btn-orange { background: #B45309; color: #FFFFFF; }
     .btn-red { background: #B91C1C; color: #FFFFFF; }
     .btn-ghost { background: var(--card-elevated); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; width: auto; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; width: auto; flex-shrink: 0; }
 
     .mode-switch {
       display: grid;
@@ -230,7 +301,7 @@
       padding: 18px 16px calc(var(--safe-bottom) + 20px);
       max-height: 88vh; overflow-y: auto;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .modal-title { font-size: 18px; font-weight: 700; }
     .close-x { background: var(--card-elevated); color: var(--text); border: 1px solid var(--border); width: auto; padding: 6px 12px; font-size: 14px; }
 
@@ -316,23 +387,23 @@
       margin-top: 10px;
     }
 
-    /* Dolny pasek z 4 pozycjami, w tym przycisk Ewidencja */
+    /* Dolny pasek z 5 pozycjami */
     .tab-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(10, 13, 19, 0.94);
       border-top: 1px solid var(--border);
-      display: flex; padding: 8px 4px calc(var(--safe-bottom) + 4px);
+      display: flex; padding: 8px 2px calc(var(--safe-bottom) + 4px);
       backdrop-filter: blur(14px); z-index: 20;
     }
     .tab-btn {
       flex: 1; background: none; color: var(--secondary);
-      font-size: 10.5px; font-weight: 600; padding: 4px 2px; border-radius: 0; border: none;
+      font-size: 10px; font-weight: 600; padding: 4px 1px; border-radius: 0; border: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       white-space: nowrap;
     }
     .tab-btn.active { color: var(--brand); }
     .tab-btn.action-tab { color: var(--brand); }
-    .tab-icon { font-size: 19px; line-height: 1; }
+    .tab-icon { font-size: 18px; line-height: 1; }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -488,7 +559,40 @@
     </div>
   </div>
 
-  <!-- TAB 3: USTAWIENIA -->
+  <!-- TAB 3: FIRMA -->
+  <div id="view-company" class="view">
+    <div class="card">
+      <div class="company-row">
+        <div style="flex:1;">
+          <div class="company-key">NIP firmy</div>
+          <div class="company-val" id="company-nip-view">PL6793227901</div>
+        </div>
+      </div>
+      <div class="company-row">
+        <div style="flex:1;">
+          <div class="company-key">Samochody firmy</div>
+          <div class="vehicle-list" id="company-vehicles-view"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Dodaj samochód firmowy</h2>
+    <div class="card">
+      <div class="vehicle-grid">
+        <div class="field">
+          <label>Samochód</label>
+          <input type="text" id="c-car-name" placeholder="Np. Opel Vivaro" />
+        </div>
+        <div class="field">
+          <label>Numer rejestracyjny</label>
+          <input type="text" id="c-car-plate" placeholder="Np. KMY 12345" style="text-transform:uppercase;" />
+        </div>
+      </div>
+      <button class="btn-brand" onclick="addCompanyVehicle()">+ Dodaj samochód</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: USTAWIENIA -->
   <div id="view-settings" class="view">
     <div class="card">
       <div class="field">
@@ -578,15 +682,16 @@
     <div class="modal-head no-print">
       <div class="modal-title">Ewidencja pracy</div>
       <div class="btn-row" style="width:auto; gap:8px;">
-        <button class="btn-brand btn-sm" onclick="window.print()">Drukuj / PDF</button>
-        <button class="close-x" onclick="closeReportModal()">Zamknij</button>
+        <button type="button" class="btn-green btn-sm" onclick="shareReport()">Udostępnij</button>
+        <button type="button" class="btn-brand btn-sm" onclick="window.print()">Drukuj / PDF</button>
+        <button type="button" class="close-x" onclick="closeReportModal()">Zamknij</button>
       </div>
     </div>
 
     <div class="report-sheet" id="report-sheet-content"></div>
 
     <div class="report-tip no-print">
-      <strong>Jak zapisać PDF na iPhonie:</strong> Kliknij <strong>Drukuj / PDF</strong> (lub w menu Udostępnij wybierz <strong>Drukuj</strong>), a na podglądzie strony rozciągnij obraz dwoma palcami (uszczypnięcie) — otworzy się gotowy PDF z opcją zapisania w Plikach lub wysłania dalej.
+      <strong>W skrócie na ekranie głównym:</strong> użyj przycisku <strong>Udostępnij</strong>, aby wysłać raport lub zapisać go jako plik do otwarcia i wydrukowania w Safari. <strong>Jak zapisać PDF na iPhonie:</strong> w Safari kliknij <strong>Drukuj / PDF</strong>, a na podglądzie strony rozciągnij obraz dwoma palcami.
     </div>
   </div>
 </div>
@@ -601,6 +706,9 @@
   <button type="button" class="tab-btn action-tab" onclick="openReportModal()">
     <span class="tab-icon">📄</span><span>Ewidencja</span>
   </button>
+  <button class="tab-btn" onclick="switchTab('company', this)">
+    <span class="tab-icon">🏢</span><span>Firma</span>
+  </button>
   <button class="tab-btn" onclick="switchTab('settings', this)">
     <span class="tab-icon">⚙️</span><span>Ustawienia</span>
   </button>
@@ -610,10 +718,27 @@
   const STORE_KEY = 'robolution_entries_v1';
   const SET_KEY = 'robolution_settings_v1';
   const TIMER_KEY = 'robolution_timer_v1';
+  const COMPANY_KEY = 'robolution_company_v1';
+  const FIXED_COMPANY_NIP = 'PL6793227901';
 
   let entries = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
   let settings = Object.assign({ employeeName: '', rate: 40, targetHours: 160, remindMinutes: 480 }, JSON.parse(localStorage.getItem(SET_KEY) || '{}'));
   let timer = Object.assign({ running: false, startEpoch: null, accumulatedMs: 0, shiftStartIso: null, reminded: false }, JSON.parse(localStorage.getItem(TIMER_KEY) || '{}'));
+
+  let rawCompany = JSON.parse(localStorage.getItem(COMPANY_KEY) || '{}');
+  let migratedVehicles = Array.isArray(rawCompany.vehicles) ? rawCompany.vehicles : [];
+  if (!migratedVehicles.length && rawCompany.platesText) {
+    migratedVehicles = String(rawCompany.platesText)
+      .split(/[\n,;]+/)
+      .map(p => p.trim())
+      .filter(Boolean)
+      .map((plate, idx) => ({ id: Date.now() + idx, name: 'Samochód firmowy', plate: plate.toUpperCase() }));
+  }
+  let companyInfo = {
+    nip: FIXED_COMPANY_NIP,
+    vehicles: migratedVehicles
+  };
+
   let currentMonth = new Date();
   let entryMode = 'range';
 
@@ -707,6 +832,61 @@
       .replace(/"/g, '&quot;');
   }
 
+  function renderCompanyInfo() {
+    companyInfo.nip = FIXED_COMPANY_NIP;
+    const nipEl = document.getElementById('company-nip-view');
+    const vehiclesEl = document.getElementById('company-vehicles-view');
+
+    if (nipEl) {
+      nipEl.textContent = FIXED_COMPANY_NIP;
+    }
+
+    if (vehiclesEl) {
+      const list = Array.isArray(companyInfo.vehicles) ? companyInfo.vehicles : [];
+      if (!list.length) {
+        vehiclesEl.innerHTML = '<span style="color:var(--secondary); font-size:13px;">Brak dodanych samochodów</span>';
+      } else {
+        vehiclesEl.innerHTML = list.map(v => `
+          <div class="vehicle-item">
+            <div class="vehicle-info">
+              <div class="vehicle-name">${escapeHtml(v.name || 'Samochód')}</div>
+              <span class="plate-badge">${escapeHtml(v.plate)}</span>
+            </div>
+            <button type="button" class="btn-red btn-sm" onclick="removeCompanyVehicle(${v.id})">Usuń</button>
+          </div>
+        `).join('');
+      }
+    }
+  }
+
+  function addCompanyVehicle() {
+    const nameInput = document.getElementById('c-car-name');
+    const plateInput = document.getElementById('c-car-plate');
+    const name = nameInput.value.trim();
+    const plate = plateInput.value.trim().toUpperCase();
+
+    if (!name && !plate) return alert('Wpisz nazwę samochodu oraz numer rejestracyjny.');
+    if (!plate) return alert('Wpisz numer rejestracyjny.');
+
+    companyInfo.vehicles.push({
+      id: Date.now(),
+      name: name || 'Samochód',
+      plate
+    });
+
+    nameInput.value = '';
+    plateInput.value = '';
+    saveAll();
+    renderCompanyInfo();
+  }
+
+  function removeCompanyVehicle(id) {
+    if (!confirm('Usunąć ten samochód z listy?')) return;
+    companyInfo.vehicles = companyInfo.vehicles.filter(v => v.id !== id);
+    saveAll();
+    renderCompanyInfo();
+  }
+
   function setEntryMode(mode) {
     entryMode = mode;
     document.getElementById('mode-btn-range').classList.toggle('active', mode === 'range');
@@ -721,9 +901,11 @@
   }
 
   function saveAll() {
+    companyInfo.nip = FIXED_COMPANY_NIP;
     localStorage.setItem(STORE_KEY, JSON.stringify(entries));
     localStorage.setItem(SET_KEY, JSON.stringify(settings));
     localStorage.setItem(TIMER_KEY, JSON.stringify(timer));
+    localStorage.setItem(COMPANY_KEY, JSON.stringify({ nip: FIXED_COMPANY_NIP, vehicles: companyInfo.vehicles }));
     updateBackupInfo();
   }
 
@@ -740,6 +922,7 @@
       version: 1,
       exportedAt: new Date().toISOString(),
       settings,
+      companyInfo: { nip: FIXED_COMPANY_NIP, vehicles: companyInfo.vehicles },
       entries
     };
     const jsonStr = JSON.stringify(payload, null, 2);
@@ -807,6 +990,13 @@
         if (parsed && parsed.settings && typeof parsed.settings === 'object') {
           settings = Object.assign(settings, parsed.settings);
           syncSettingsInputs();
+        }
+        if (parsed && parsed.companyInfo && typeof parsed.companyInfo === 'object') {
+          if (Array.isArray(parsed.companyInfo.vehicles)) {
+            companyInfo.vehicles = parsed.companyInfo.vehicles;
+          }
+          companyInfo.nip = FIXED_COMPANY_NIP;
+          renderCompanyInfo();
         }
 
         saveAll();
@@ -1027,6 +1217,136 @@
     return { y, m, prefix, daysInMonth, monthEntries, totalH, totalMoney, workedDays, avgDailyHours };
   }
 
+  function buildReportSummaryText() {
+    const { m, daysInMonth, monthEntries, totalH, totalMoney, workedDays, avgDailyHours } = getMonthStats();
+    const monthName = currentMonth.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+    const vehicles = Array.isArray(companyInfo.vehicles) ? companyInfo.vehicles : [];
+    const vehiclesLine = vehicles.length
+      ? `Samochody: ${vehicles.map(v => `${v.name} (${v.plate})`).join(', ')}`
+      : null;
+
+    const lines = [
+      `ROBOLUTION — Ewidencja pracy (${monthName})`,
+      `NIP: ${FIXED_COMPANY_NIP}`,
+      vehiclesLine,
+      settings.employeeName ? `Pracownik: ${settings.employeeName}` : null,
+      `Dni pracy: ${workedDays}`,
+      `Łącznie godzin: ${formatHours(totalH)}`,
+      `Średnia dziennie: ${formatHours(avgDailyHours)}`,
+      `Kwota: ${formatMoney(totalMoney)}`,
+      ''
+    ].filter(Boolean);
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${currentMonth.getFullYear()}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const list = monthEntries.filter(e => e.date === iso);
+      if (list.length) {
+        const dObj = new Date(currentMonth.getFullYear(), m, day);
+        const wd = dObj.toLocaleDateString('pl-PL', { weekday: 'short' });
+        const h = list.reduce((s, e) => s + e.hours, 0);
+        const pay = list.reduce((s, e) => s + (e.hours * e.rate), 0);
+        const span = list.map(e => (e.startTime && e.endTime) ? `${e.startTime}-${e.endTime}` : `${e.hours}h`).join(', ');
+        lines.push(`${String(day).padStart(2, '0')}.${String(m + 1).padStart(2, '0')} (${wd}): ${span} = ${formatHours(h)} (${formatMoney(pay)})`);
+      }
+    }
+    return lines.join('\n');
+  }
+
+  function buildPrintableHtmlDocument() {
+    const sheetEl = document.getElementById('report-sheet-content');
+    const sheetHtml = sheetEl ? sheetEl.innerHTML : '';
+    const { prefix } = getMonthStats();
+    const title = `Robolution — Ewidencja pracy ${prefix}`;
+    return `<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0F172A; background: #FFFFFF; margin: 16px; }
+    .report-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #CBD5E1; margin-bottom: 14px; }
+    .report-company { font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .report-employee { font-size: 13px; font-weight: 600; color: #0284C7; margin-top: 4px; }
+    .report-meta { font-size: 12px; color: #475569; margin-top: 3px; text-transform: capitalize; }
+    .report-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .report-kpi { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; }
+    .report-kpi-label { font-size: 11px; color: #475569; text-transform: uppercase; }
+    .report-kpi-val { font-size: 17px; font-weight: 700; margin-top: 3px; }
+    .pay-cell { color: #15803D; font-weight: 700; }
+    .empty-cell { color: #94A3B8; }
+    .weekday-tag { color: #64748B; font-size: 11px; margin-left: 4px; }
+    table.sheet { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.sheet th { text-align: left; font-size: 11px; text-transform: uppercase; color: #475569; padding: 7px 8px; border-bottom: 1.5px solid #CBD5E1; }
+    table.sheet td { padding: 6px 8px; border-bottom: 1px solid #E2E8F0; }
+  </style>
+</head>
+<body>${sheetHtml}</body>
+</html>`;
+  }
+
+  async function copyTextFallback(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function shareReport() {
+    const { prefix } = getMonthStats();
+    const summaryText = buildReportSummaryText();
+    const fileName = `ewidencja_robolution_${prefix}.html`;
+    const title = `Ewidencja pracy — ${prefix}`;
+
+    await copyTextFallback(summaryText);
+
+    try {
+      if (typeof File !== 'undefined' && navigator.canShare) {
+        const htmlFile = new File([buildPrintableHtmlDocument()], fileName, { type: 'text/html;charset=utf-8' });
+        if (navigator.canShare({ files: [htmlFile] })) {
+          await navigator.share({
+            title,
+            text: summaryText,
+            files: [htmlFile]
+          });
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title,
+          text: summaryText
+        });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+
+    alert('Skopiowano podsumowanie ewidencji do schowka. Możesz je wkleić w wiadomości lub notatce.');
+  }
+
   function openReportModal() {
     const { m, daysInMonth, monthEntries, totalH, totalMoney, workedDays, avgDailyHours } = getMonthStats();
     const monthName = currentMonth.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
@@ -1200,10 +1520,12 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('view-' + name).classList.add('active');
     btn.classList.add('active');
+    if (name === 'company') renderCompanyInfo();
     if (name === 'settings') updateBackupInfo();
   }
 
   syncSettingsInputs();
+  renderCompanyInfo();
   updateBackupInfo();
   renderTimerButtons();
   updateTimerUI();
