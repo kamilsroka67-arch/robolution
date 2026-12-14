@@ -38,7 +38,7 @@
       background: var(--bg);
       color: var(--text);
       padding-top: calc(var(--safe-top) + 12px);
-      padding-bottom: calc(var(--safe-bottom) + 88px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
     }
 
     .container { max-width: 640px; margin: 0 auto; padding: 0 14px; }
@@ -111,7 +111,6 @@
     }
 
     .btn-row { display: flex; gap: 10px; }
-    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     button {
       border: none;
       border-radius: 12px;
@@ -317,20 +316,23 @@
       margin-top: 10px;
     }
 
+    /* Dolny pasek z 4 pozycjami, w tym przycisk Ewidencja */
     .tab-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(10, 13, 19, 0.92);
+      background: rgba(10, 13, 19, 0.94);
       border-top: 1px solid var(--border);
-      display: flex; padding: 8px 0 calc(var(--safe-bottom) + 4px);
+      display: flex; padding: 8px 4px calc(var(--safe-bottom) + 4px);
       backdrop-filter: blur(14px); z-index: 20;
     }
     .tab-btn {
       flex: 1; background: none; color: var(--secondary);
-      font-size: 11px; font-weight: 600; padding: 4px; border-radius: 0; border: none;
+      font-size: 10.5px; font-weight: 600; padding: 4px 2px; border-radius: 0; border: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
+      white-space: nowrap;
     }
     .tab-btn.active { color: var(--brand); }
-    .tab-icon { font-size: 20px; line-height: 1; }
+    .tab-btn.action-tab { color: var(--brand); }
+    .tab-icon { font-size: 19px; line-height: 1; }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -419,15 +421,12 @@
     </div>
   </div>
 
-  <!-- TAB 1: REJESTR (MENU GŁÓWNE) -->
+  <!-- TAB 1: REJESTR -->
   <div id="view-dashboard" class="view active">
     <div class="card timer-box">
       <div class="timer-status" id="timer-status">Gotowy do pracy</div>
       <div class="timer-display" id="timer-display">00:00:00</div>
       <div class="btn-row" id="timer-controls"></div>
-      <div style="margin-top:10px;">
-        <button class="btn-brand" onclick="openReportModal()">Generuj ewidencję pracy</button>
-      </div>
     </div>
 
     <div class="card">
@@ -454,7 +453,7 @@
         <div class="progress-bar"><div class="progress-fill" id="target-fill"></div></div>
       </div>
       <div style="margin-top:14px;">
-        <button class="btn-ghost" onclick="openDayModal(todayIso())">+ Dopisz godziny (gdy zapomnisz włączyć stoper)</button>
+        <button class="btn-brand" onclick="openDayModal(todayIso())">+ Dopisz godziny (gdy zapomnisz włączyć stoper)</button>
       </div>
     </div>
   </div>
@@ -467,10 +466,9 @@
         <div class="month-title" id="month-label-sheet"></div>
         <button class="btn-ghost" onclick="changeMonth(1)">›</button>
       </div>
-      <div class="btn-row-3">
-        <button class="btn-brand btn-sm" style="width:100%; padding:10px 8px;" onclick="openDayModal(todayIso())">+ Dopisz</button>
-        <button class="btn-ghost btn-sm" style="width:100%; padding:10px 8px;" onclick="openReportModal()">Raport / PDF</button>
-        <button class="btn-ghost btn-sm" style="width:100%; padding:10px 8px;" onclick="exportCSV()">Eksport CSV</button>
+      <div class="btn-row">
+        <button class="btn-brand btn-sm" style="flex:1; padding:10px;" onclick="openDayModal(todayIso())">+ Dopisz godziny</button>
+        <button class="btn-ghost btn-sm" style="flex:1; padding:10px;" onclick="exportCSV()">Eksport CSV</button>
       </div>
     </div>
 
@@ -599,6 +597,9 @@
   </button>
   <button class="tab-btn" onclick="switchTab('sheet', this)">
     <span class="tab-icon">📅</span><span>Arkusz</span>
+  </button>
+  <button type="button" class="tab-btn action-tab" onclick="openReportModal()">
+    <span class="tab-icon">📄</span><span>Ewidencja</span>
   </button>
   <button class="tab-btn" onclick="switchTab('settings', this)">
     <span class="tab-icon">⚙️</span><span>Ustawienia</span>
