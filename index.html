@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Robolution" />
+  <title>Robolution — Karta Godzinowa</title>
+
+  <!-- Fallback ikony z niebieskim robotem przemysłowym na czarnym tle -->
+  <link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310151F'/%3E%3Cstop offset='100%25' stop-color='%23050608'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Crect x='36' y='142' width='108' height='14' rx='5' fill='%231E293B'/%3E%3Crect x='54' y='124' width='72' height='18' rx='4' fill='%23475569'/%3E%3Cpath d='M76 124 L60 80 L80 74 L98 124 Z' fill='%230284C7'/%3E%3Ccircle cx='70' cy='77' r='13' fill='%23E0F2FE'/%3E%3Ccircle cx='70' cy='77' r='5' fill='%230F172A'/%3E%3Cpath d='M69 70 L124 46 L130 60 L75 85 Z' fill='%2338BDF8'/%3E%3Ccircle cx='127' cy='53' r='10' fill='%23E0F2FE'/%3E%3Ccircle cx='127' cy='53' r='4' fill='%230F172A'/%3E%3Cpath d='M135 48 L151 42 L151 49 L137 53 Z' fill='%237DD3FC'/%3E%3Cpath d='M135 58 L151 64 L151 57 L137 53 Z' fill='%237DD3FC'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050608;
+      --card: #0E1117;
+      --card-elevated: #151A24;
+      --text: #F8FAFC;
+      --secondary: #94A3B8;
+      --brand: #38BDF8;
+      --brand-deep: #0284C7;
+      --brand-soft: rgba(56, 189, 248, 0.14);
+      --green: #22C55E;
+      --red: #EF4444;
+      --orange: #F59E0B;
+      --border: #1E2533;
+      --row-alt: rgba(56, 189, 248, 0.03);
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 88px);
+    }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 0 14px; }
+
+    /* Nagłówek Robolution z niebieskim robotem przemysłowym i jednolitym napisem */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0D121B 0%, #07090D 100%);
+      border: 1px solid var(--border);
+    }
+    .robot-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+      flex-shrink: 0;
+    }
+    .brand-titles { display: flex; flex-direction: column; }
+    .brand-name {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: var(--secondary);
+      margin-top: 3px;
+    }
+
+    h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 18px 0 8px 6px;
+      letter-spacing: 0.6px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-box { text-align: center; padding: 18px 14px; }
+    .timer-status { font-size: 13px; font-weight: 600; color: var(--secondary); margin-bottom: 4px; }
+    .timer-display {
+      font-size: 44px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -1px;
+      margin: 4px 0 16px;
+      color: var(--text);
+    }
+
+    .btn-row { display: flex; gap: 10px; }
+    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    button {
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 14px;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); opacity: 0.85; }
+    .btn-brand { background: var(--brand-deep); color: #FFFFFF; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .btn-green { background: #15803D; color: #FFFFFF; }
+    .btn-orange { background: #B45309; color: #FFFFFF; }
+    .btn-red { background: #B91C1C; color: #FFFFFF; }
+    .btn-ghost { background: var(--card-elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; width: auto; }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 13px;
+    }
+    .mode-btn {
+      background: transparent;
+      color: var(--secondary);
+      padding: 8px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: none;
+    }
+    .mode-btn.active {
+      background: var(--card-elevated);
+      color: var(--brand);
+    }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-label { font-size: 12px; color: var(--secondary); margin-bottom: 3px; }
+    .stat-val { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .progress-wrap { margin-top: 12px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--secondary); margin-bottom: 5px; }
+    .progress-bar { height: 8px; background: var(--card-elevated); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand-deep), var(--brand)); width: 0%; transition: width 0.3s; }
+
+    .month-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .month-nav button { width: auto; padding: 8px 14px; font-size: 16px; }
+    .month-title { font-weight: 700; font-size: 17px; text-transform: capitalize; text-align: center; flex: 1; }
+
+    .sheet-wrap { overflow-x: auto; padding: 0; }
+    table.sheet {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.sheet th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      padding: 10px 8px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    table.sheet td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    table.sheet tr:nth-child(even) td { background: var(--row-alt); }
+    table.sheet tr:last-child td { border-bottom: none; }
+    .day-badge { font-weight: 700; }
+    .weekday-tag { color: var(--secondary); font-size: 11px; margin-left: 4px; }
+    .weekend-row .weekday-tag { color: var(--brand); font-weight: 600; }
+    .empty-cell { color: #475569; }
+    .pay-cell { font-weight: 700; color: var(--green); }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; color: var(--secondary); margin-bottom: 4px; }
+    input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .backup-info {
+      font-size: 13px;
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card); width: 100%; max-width: 640px;
+      border-radius: 20px 20px 0 0;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px calc(var(--safe-bottom) + 20px);
+      max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .modal-title { font-size: 18px; font-weight: 700; }
+    .close-x { background: var(--card-elevated); color: var(--text); border: 1px solid var(--border); width: auto; padding: 6px 12px; font-size: 14px; }
+
+    .day-entry-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .day-entry-row:last-child { border-bottom: none; }
+
+    .report-modal-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 720px;
+      border-radius: 20px 20px 0 0;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px calc(var(--safe-bottom) + 24px);
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+    .report-sheet {
+      background: #080A0F;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .report-company {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .report-employee {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+      margin-top: 4px;
+    }
+    .report-meta {
+      font-size: 12px;
+      color: var(--secondary);
+      margin-top: 3px;
+      text-transform: capitalize;
+    }
+    .report-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .report-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .report-kpi-label {
+      font-size: 11px;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .report-kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .report-tip {
+      font-size: 12px;
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(10, 13, 19, 0.92);
+      border-top: 1px solid var(--border);
+      display: flex; padding: 8px 0 calc(var(--safe-bottom) + 4px);
+      backdrop-filter: blur(14px); z-index: 20;
+    }
+    .tab-btn {
+      flex: 1; background: none; color: var(--secondary);
+      font-size: 11px; font-weight: 600; padding: 4px; border-radius: 0; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .tab-btn.active { color: var(--brand); }
+    .tab-icon { font-size: 20px; line-height: 1; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .container, .tab-bar, #day-modal, .no-print {
+        display: none !important;
+      }
+      #report-modal {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .report-modal-card {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+      .report-sheet {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 8px !important;
+        margin-top: 0 !important;
+        padding: 12px !important;
+      }
+      .report-company, .report-employee, .report-kpi-val, .report-sheet td, .report-sheet th {
+        color: #0F172A !important;
+      }
+      .report-meta, .report-kpi-label, .weekday-tag, .empty-cell {
+        color: #475569 !important;
+      }
+      .report-kpi {
+        background: #F8FAFC !important;
+        border-color: #CBD5E1 !important;
+      }
+      .pay-cell {
+        color: #15803D !important;
+      }
+      table.sheet th, table.sheet td {
+        border-color: #CBD5E1 !important;
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- STAŁY NAGŁÓWEK ROBOLUTION Z NIEBIESKIM ROBOTEM PRZEMYSŁOWYM -->
+  <div class="brand-header">
+    <div class="robot-badge" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="52" width="44" height="6" rx="2.5" fill="#334155"/>
+        <rect x="18" y="45" width="28" height="7" rx="2" fill="#64748B"/>
+        <path d="M27 45 L19 26 L28 23 L37 45 Z" fill="#0284C7"/>
+        <circle cx="23.5" cy="25" r="5.5" fill="#E0F2FE"/>
+        <circle cx="23.5" cy="25" r="2.2" fill="#0F172A"/>
+        <path d="M23 21 L45 12 L48 18.5 L26.5 28 Z" fill="#38BDF8"/>
+        <circle cx="46.5" cy="15.5" r="4.2" fill="#E0F2FE"/>
+        <circle cx="46.5" cy="15.5" r="1.7" fill="#0F172A"/>
+        <path d="M50 13 L57.5 10 L57.5 13 L51 15 Z" fill="#7DD3FC"/>
+        <path d="M50 18 L57.5 21 L57.5 18 L51 16 Z" fill="#7DD3FC"/>
+      </svg>
+    </div>
+    <div class="brand-titles">
+      <div class="brand-name">ROBOLUTION</div>
+      <div class="brand-sub">Karta Godzinowa • Ewidencja Czasu Pracy</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: REJESTR -->
+  <div id="view-dashboard" class="view active">
+    <div class="card timer-box">
+      <div class="timer-status" id="timer-status">Gotowy do pracy</div>
+      <div class="timer-display" id="timer-display">00:00:00</div>
+      <div class="btn-row" id="timer-controls"></div>
+    </div>
+
+    <div class="card">
+      <div class="month-nav">
+        <button class="btn-ghost" onclick="changeMonth(-1)">‹</button>
+        <div class="month-title" id="month-label-dash"></div>
+        <button class="btn-ghost" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="stats-grid">
+        <div>
+          <div class="stat-label">Przepracowano</div>
+          <div class="stat-val" id="stat-hours">0h 00m</div>
+        </div>
+        <div>
+          <div class="stat-label">Szacowana kwota</div>
+          <div class="stat-val" id="stat-money">0,00 zł</div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Cel miesięczny</span>
+          <span id="target-label">0 / 160 h</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="target-fill"></div></div>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn-brand" onclick="openDayModal(todayIso())">+ Dopisz godziny (gdy zapomnisz włączyć stoper)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ARKUSZ MIESIĄCA -->
+  <div id="view-sheet" class="view">
+    <div class="card" style="margin-bottom:10px;">
+      <div class="month-nav" style="margin-bottom:8px;">
+        <button class="btn-ghost" onclick="changeMonth(-1)">‹</button>
+        <div class="month-title" id="month-label-sheet"></div>
+        <button class="btn-ghost" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="btn-row-3">
+        <button class="btn-brand btn-sm" style="width:100%; padding:10px 8px;" onclick="openDayModal(todayIso())">+ Dopisz</button>
+        <button class="btn-ghost btn-sm" style="width:100%; padding:10px 8px;" onclick="openReportModal()">Raport / PDF</button>
+        <button class="btn-ghost btn-sm" style="width:100%; padding:10px 8px;" onclick="exportCSV()">Eksport CSV</button>
+      </div>
+    </div>
+
+    <div class="card sheet-wrap">
+      <table class="sheet">
+        <thead>
+          <tr>
+            <th>Dzień</th>
+            <th>Godziny</th>
+            <th>Czas</th>
+            <th>Kwota</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody id="sheet-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: USTAWIENIA -->
+  <div id="view-settings" class="view">
+    <div class="card">
+      <div class="field">
+        <label>Imię i nazwisko pracownika (do raportu)</label>
+        <input type="text" id="s-employee" placeholder="Np. Jan Kowalski" />
+      </div>
+      <div class="field">
+        <label>Domyślna stawka godzinowa (zł/h)</label>
+        <input type="number" id="s-rate" step="0.5" />
+      </div>
+      <div class="field">
+        <label>Cel godzin w miesiącu</label>
+        <input type="number" id="s-target" min="1" />
+      </div>
+      <div class="field">
+        <label>Przypomnienie po czasie pracy (minuty, 0 = wyłączone)</label>
+        <input type="number" id="s-remind" min="0" />
+      </div>
+      <button class="btn-brand" onclick="saveSettings()">Zapisz ustawienia</button>
+    </div>
+
+    <h2>Kopia zapasowa danych</h2>
+    <div class="card">
+      <div class="backup-info" id="backup-stats">
+        Zapisz wszystkie wpisy i ustawienia Robolution do pliku JSON (np. w iCloud Drive / Plikach), aby łatwo przenieść dane na nowy telefon lub odzyskać je po wyczyszczeniu Safari.
+      </div>
+      <div class="btn-row" style="flex-direction:column;">
+        <button class="btn-green" onclick="exportBackupJSON()">Eksportuj bazę do pliku JSON</button>
+        <button class="btn-ghost" onclick="triggerImportJSON()">Importuj bazę z pliku JSON</button>
+      </div>
+      <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;" onchange="handleImportJSON(event)" />
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DOPISYWANIE / PODGLĄD WPISÓW DLA KONKRETNEGO DNIA -->
+<div id="day-modal" class="modal-backdrop" onclick="if(event.target===this)closeDayModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-day-title">Dzień</div>
+      <button class="close-x" onclick="closeDayModal()">Zamknij</button>
+    </div>
+
+    <div id="modal-existing-entries" style="margin-bottom:14px;"></div>
+
+    <div class="mode-switch">
+      <button type="button" id="mode-btn-range" class="mode-btn active" onclick="setEntryMode('range')">Godziny od–do</button>
+      <button type="button" id="mode-btn-hours" class="mode-btn" onclick="setEntryMode('hours')">Tylko liczba godzin</button>
+    </div>
+
+    <div class="field">
+      <label>Data</label>
+      <input type="date" id="m-date" onchange="refreshModalExisting()" />
+    </div>
+
+    <div id="mode-range-fields">
+      <div class="btn-row">
+        <div class="field" style="flex:1">
+          <label>Od (godz.)</label>
+          <input type="time" id="m-start" value="08:00" />
+        </div>
+        <div class="field" style="flex:1">
+          <label>Do (godz.)</label>
+          <input type="time" id="m-end" value="16:00" />
+        </div>
+      </div>
+    </div>
+
+    <div id="mode-hours-fields" style="display:none;">
+      <div class="field">
+        <label>Liczba godzin (np. 7.5 lub 8)</label>
+        <input type="number" id="m-direct-hours" step="0.25" min="0.25" placeholder="Np. 7.5" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Stawka (zł/h)</label>
+      <input type="number" id="m-rate" step="0.5" />
+    </div>
+    <button class="btn-green" onclick="saveManualEntry()">Zapisz godziny do dnia</button>
+  </div>
+</div>
+
+<!-- MODAL: PODGLĄD RAPORTU MIESIĘCZNEGO DO WYSŁANIA / DRUKU / PDF -->
+<div id="report-modal" class="modal-backdrop" onclick="if(event.target===this)closeReportModal()">
+  <div class="report-modal-card">
+    <div class="modal-head no-print">
+      <div class="modal-title">Podgląd raportu</div>
+      <div class="btn-row" style="width:auto; gap:8px;">
+        <button class="btn-brand btn-sm" onclick="window.print()">Drukuj / PDF</button>
+        <button class="close-x" onclick="closeReportModal()">Zamknij</button>
+      </div>
+    </div>
+
+    <div class="report-sheet" id="report-sheet-content"></div>
+
+    <div class="report-tip no-print">
+      <strong>Jak zapisać PDF na iPhonie:</strong> Kliknij <strong>Drukuj / PDF</strong> (lub w menu Udostępnij wybierz <strong>Drukuj</strong>), a na podglądzie strony rozciągnij obraz dwoma palcami (uszczypnięcie) — otworzy się gotowy PDF z opcją zapisania w Plikach lub wysłania dalej.
+    </div>
+  </div>
+</div>
+
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('dashboard', this)">
+    <span class="tab-icon">⏱</span><span>Rejestr</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('sheet', this)">
+    <span class="tab-icon">📅</span><span>Arkusz</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('settings', this)">
+    <span class="tab-icon">⚙️</span><span>Ustawienia</span>
+  </button>
+</nav>
+
+<script>
+  const STORE_KEY = 'robolution_entries_v1';
+  const SET_KEY = 'robolution_settings_v1';
+  const TIMER_KEY = 'robolution_timer_v1';
+
+  let entries = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  let settings = Object.assign({ employeeName: '', rate: 40, targetHours: 160, remindMinutes: 480 }, JSON.parse(localStorage.getItem(SET_KEY) || '{}'));
+  let timer = Object.assign({ running: false, startEpoch: null, accumulatedMs: 0, shiftStartIso: null, reminded: false }, JSON.parse(localStorage.getItem(TIMER_KEY) || '{}'));
+  let currentMonth = new Date();
+  let entryMode = 'range';
+
+  (function generateAppleTouchIcon() {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const grad = ctx.createLinearGradient(0, 0, 180, 180);
+      grad.addColorStop(0, '#111827');
+      grad.addColorStop(1, '#050608');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 180, 180);
+
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(34, 138, 112, 14, 5);
+      ctx.fill();
+
+      ctx.fillStyle = '#64748B';
+      ctx.beginPath();
+      ctx.roundRect(52, 120, 76, 18, 4);
+      ctx.fill();
+
+      ctx.fillStyle = '#0284C7';
+      ctx.beginPath();
+      ctx.moveTo(76, 120);
+      ctx.lineTo(56, 76);
+      ctx.lineTo(78, 70);
+      ctx.lineTo(98, 120);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath();
+      ctx.moveTo(67, 68);
+      ctx.lineTo(124, 44);
+      ctx.lineTo(131, 58);
+      ctx.lineTo(74, 83);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#E0F2FE';
+      ctx.beginPath();
+      ctx.arc(68, 75, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.arc(68, 75, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#E0F2FE';
+      ctx.beginPath();
+      ctx.arc(127, 51, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.arc(127, 51, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#7DD3FC';
+      ctx.beginPath();
+      ctx.moveTo(135, 45);
+      ctx.lineTo(152, 38);
+      ctx.lineTo(152, 45);
+      ctx.lineTo(137, 50);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(135, 57);
+      ctx.lineTo(152, 64);
+      ctx.lineTo(152, 57);
+      ctx.lineTo(137, 52);
+      ctx.closePath();
+      ctx.fill();
+
+      const link = document.getElementById('apple-icon');
+      if (link) link.href = canvas.toDataURL('image/png');
+    } catch (e) {}
+  })();
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function setEntryMode(mode) {
+    entryMode = mode;
+    document.getElementById('mode-btn-range').classList.toggle('active', mode === 'range');
+    document.getElementById('mode-btn-hours').classList.toggle('active', mode === 'hours');
+    document.getElementById('mode-range-fields').style.display = mode === 'range' ? 'block' : 'none';
+    document.getElementById('mode-hours-fields').style.display = mode === 'hours' ? 'block' : 'none';
+  }
+
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function saveAll() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(entries));
+    localStorage.setItem(SET_KEY, JSON.stringify(settings));
+    localStorage.setItem(TIMER_KEY, JSON.stringify(timer));
+    updateBackupInfo();
+  }
+
+  function updateBackupInfo() {
+    const infoEl = document.getElementById('backup-stats');
+    if (infoEl) {
+      infoEl.textContent = `Aktualnie w bazie Robolution znajduje się ${entries.length} ${entries.length === 1 ? 'wpis' : (entries.length >= 2 && entries.length <= 4 ? 'wpisy' : 'wpisów')}. Zapisz kopię w Plikach / iCloud Drive, aby bezpiecznie przenieść dane na nowy telefon lub odzyskać je po wyczyszczeniu Safari.`;
+    }
+  }
+
+  function exportBackupJSON() {
+    const payload = {
+      app: 'RobolutionKartaGodzinowa',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings,
+      entries
+    };
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `robolution_backup_${todayIso()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function triggerImportJSON() {
+    const input = document.getElementById('json-file-input');
+    input.value = '';
+    input.click();
+  }
+
+  function handleImportJSON(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        const importedEntries = Array.isArray(parsed) ? parsed : parsed.entries;
+        if (!Array.isArray(importedEntries)) {
+          return alert('Nieprawidłowy format pliku JSON — brak listy wpisów.');
+        }
+
+        const validEntries = importedEntries.filter(item =>
+          item && typeof item.date === 'string' && typeof item.hours === 'number'
+        ).map((item, idx) => ({
+          id: item.id || (Date.now() + idx),
+          date: item.date,
+          startTime: item.startTime || '',
+          endTime: item.endTime || '',
+          hours: Number(item.hours),
+          rate: Number(item.rate || settings.rate)
+        }));
+
+        if (entries.length > 0) {
+          const replaceAll = confirm(
+            `Znaleziono ${validEntries.length} wpisów w pliku.\n\nKliknij OK, aby ZASTĄPIĆ obecną bazę (${entries.length} wpisów).\nKliknij Anuluj, aby DOPISAĆ tylko brakujące wpisy bez usuwania obecnych.`
+          );
+          if (replaceAll) {
+            entries = validEntries;
+          } else {
+            const existingIds = new Set(entries.map(x => x.id));
+            let added = 0;
+            validEntries.forEach(item => {
+              if (!existingIds.has(item.id)) {
+                entries.push(item);
+                added++;
+              }
+            });
+            alert(`Połączono bazy. Dodano ${added} nowych wpisów.`);
+          }
+        } else {
+          entries = validEntries;
+          alert(`Zaimportowano ${validEntries.length} wpisów.`);
+        }
+
+        if (parsed && parsed.settings && typeof parsed.settings === 'object') {
+          settings = Object.assign(settings, parsed.settings);
+          syncSettingsInputs();
+        }
+
+        saveAll();
+        renderAll();
+      } catch (err) {
+        alert('Nie udało się odczytać pliku JSON. Upewnij się, że plik nie jest uszkodzony.');
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function formatMoney(val) {
+    return val.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+  }
+
+  function formatHours(hoursFloat) {
+    const totalMins = Math.round(hoursFloat * 60);
+    const h = Math.floor(totalMins / 60);
+    const m = totalMins % 60;
+    return `${h}h ${String(m).padStart(2, '0')}m`;
+  }
+
+  function getElapsedMs() {
+    if (!timer.running || !timer.startEpoch) return timer.accumulatedMs;
+    return timer.accumulatedMs + (Date.now() - timer.startEpoch);
+  }
+
+  function updateTimerUI() {
+    const ms = getElapsedMs();
+    const totalSec = Math.floor(ms / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    document.getElementById('timer-display').textContent =
+      `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+    if (timer.running && settings.remindMinutes > 0 && !timer.reminded && totalSec >= settings.remindMinutes * 60) {
+      timer.reminded = true;
+      saveAll();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Robolution — Karta Godzinowa', { body: `Minęło ${settings.remindMinutes} min pracy. Pamiętaj o zapisaniu zmiany!` });
+      }
+    }
+  }
+
+  function renderTimerButtons() {
+    const box = document.getElementById('timer-controls');
+    const status = document.getElementById('timer-status');
+    if (timer.running) {
+      status.textContent = 'Trwa rejestrowanie czasu...';
+      status.style.color = 'var(--green)';
+      box.innerHTML = `
+        <button class="btn-orange" onclick="pauseTimer()">Pauza</button>
+        <button class="btn-red" onclick="stopAndSaveTimer()">Zakończ i zapisz</button>
+      `;
+    } else if (timer.accumulatedMs > 0) {
+      status.textContent = 'Wstrzymano';
+      status.style.color = 'var(--orange)';
+      box.innerHTML = `
+        <button class="btn-green" onclick="startTimer()">Wznów</button>
+        <button class="btn-red" onclick="stopAndSaveTimer()">Zakończ i zapisz</button>
+      `;
+    } else {
+      status.textContent = 'Gotowy do pracy';
+      status.style.color = 'var(--secondary)';
+      box.innerHTML = `<button class="btn-green" onclick="startTimer()">Rozpocznij pracę</button>`;
+    }
+  }
+
+  function startTimer() {
+    if (!timer.shiftStartIso) timer.shiftStartIso = new Date().toISOString();
+    timer.running = true;
+    timer.startEpoch = Date.now();
+    saveAll();
+    renderTimerButtons();
+  }
+
+  function pauseTimer() {
+    timer.accumulatedMs = getElapsedMs();
+    timer.running = false;
+    timer.startEpoch = null;
+    saveAll();
+    renderTimerButtons();
+  }
+
+  function stopAndSaveTimer() {
+    const ms = getElapsedMs();
+    if (ms < 60000 && !confirm('Zmiana trwa krócej niż minutę. Zapisać mimo to?')) {
+      timer = { running: false, startEpoch: null, accumulatedMs: 0, shiftStartIso: null, reminded: false };
+      saveAll();
+      renderTimerButtons();
+      updateTimerUI();
+      return;
+    }
+
+    const end = new Date();
+    const start = timer.shiftStartIso ? new Date(timer.shiftStartIso) : new Date(end.getTime() - ms);
+    const netHours = Math.max(0, ms / 3600000);
+    const localDate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+
+    entries.push({
+      id: Date.now(),
+      date: localDate,
+      startTime: start.toTimeString().slice(0, 5),
+      endTime: end.toTimeString().slice(0, 5),
+      hours: Number(netHours.toFixed(2)),
+      rate: settings.rate
+    });
+
+    timer = { running: false, startEpoch: null, accumulatedMs: 0, shiftStartIso: null, reminded: false };
+    saveAll();
+    renderTimerButtons();
+    updateTimerUI();
+    renderAll();
+  }
+
+  function openDayModal(isoDate) {
+    document.getElementById('m-date').value = isoDate;
+    document.getElementById('m-rate').value = settings.rate;
+    document.getElementById('m-direct-hours').value = '';
+    refreshModalExisting();
+    document.getElementById('day-modal').classList.add('open');
+  }
+
+  function closeDayModal() {
+    document.getElementById('day-modal').classList.remove('open');
+  }
+
+  function refreshModalExisting() {
+    const iso = document.getElementById('m-date').value;
+    const parts = iso.split('-');
+    document.getElementById('modal-day-title').textContent =
+      parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : 'Wpis godzin';
+
+    const dayEntries = entries.filter(e => e.date === iso);
+    const box = document.getElementById('modal-existing-entries');
+    if (!dayEntries.length) {
+      box.innerHTML = '<div style="color:var(--secondary); font-size:13px;">Brak wpisów w tym dniu.</div>';
+      return;
+    }
+    box.innerHTML = dayEntries.map(e => `
+      <div class="day-entry-row">
+        <div>
+          <strong>${e.startTime && e.endTime ? `${e.startTime}–${e.endTime}` : 'Wpis godzinowy'}</strong> (${formatHours(e.hours)})
+        </div>
+        <button class="btn-red btn-sm" onclick="deleteEntry(${e.id})">Usuń</button>
+      </div>
+    `).join('');
+  }
+
+  function saveManualEntry() {
+    const date = document.getElementById('m-date').value;
+    const rate = Number(document.getElementById('m-rate').value || settings.rate);
+
+    if (!date) return alert('Wybierz datę.');
+
+    let startTime = '';
+    let endTime = '';
+    let netHours = 0;
+
+    if (entryMode === 'range') {
+      startTime = document.getElementById('m-start').value;
+      endTime = document.getElementById('m-end').value;
+      if (!startTime || !endTime) return alert('Uzupełnij godziny od i do.');
+      const [sh, sm] = startTime.split(':').map(Number);
+      const [eh, em] = endTime.split(':').map(Number);
+      let diffMins = (eh * 60 + em) - (sh * 60 + sm);
+      if (diffMins < 0) diffMins += 24 * 60;
+      netHours = Math.max(0, diffMins / 60);
+    } else {
+      const rawInput = String(document.getElementById('m-direct-hours').value || '').replace(',', '.');
+      const givenHours = Number(rawInput);
+      if (!givenHours || givenHours <= 0) return alert('Wpisz poprawną liczbę godzin (np. 7.5).');
+      netHours = givenHours;
+    }
+
+    entries.push({
+      id: Date.now(),
+      date,
+      startTime,
+      endTime,
+      hours: Number(netHours.toFixed(2)),
+      rate
+    });
+
+    saveAll();
+    refreshModalExisting();
+    renderAll();
+    document.getElementById('m-direct-hours').value = '';
+  }
+
+  function deleteEntry(id) {
+    if (!confirm('Usunąć ten wpis?')) return;
+    entries = entries.filter(e => e.id !== id);
+    saveAll();
+    refreshModalExisting();
+    renderAll();
+  }
+
+  function changeMonth(delta) {
+    currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1);
+    renderAll();
+  }
+
+  function getMonthStats() {
+    const y = currentMonth.getFullYear();
+    const m = currentMonth.getMonth();
+    const prefix = `${y}-${String(m + 1).padStart(2, '0')}`;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const monthEntries = entries.filter(e => e.date.startsWith(prefix));
+
+    const totalH = monthEntries.reduce((s, e) => s + e.hours, 0);
+    const totalMoney = monthEntries.reduce((s, e) => s + (e.hours * e.rate), 0);
+    const activeDaysSet = new Set(monthEntries.filter(e => e.hours > 0).map(e => e.date));
+    const workedDays = activeDaysSet.size;
+    const avgDailyHours = workedDays > 0 ? totalH / workedDays : 0;
+
+    return { y, m, prefix, daysInMonth, monthEntries, totalH, totalMoney, workedDays, avgDailyHours };
+  }
+
+  function openReportModal() {
+    const { m, daysInMonth, monthEntries, totalH, totalMoney, workedDays, avgDailyHours } = getMonthStats();
+    const monthName = currentMonth.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+    const generatedDate = new Date().toLocaleDateString('pl-PL');
+    const employeeLine = settings.employeeName
+      ? `<div class="report-employee">Pracownik: ${escapeHtml(settings.employeeName)}</div>`
+      : '';
+
+    let tableRows = '';
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${currentMonth.getFullYear()}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const dObj = new Date(currentMonth.getFullYear(), m, day);
+      const wd = dObj.toLocaleDateString('pl-PL', { weekday: 'short' });
+      const list = monthEntries.filter(e => e.date === iso);
+      const h = list.reduce((s, e) => s + e.hours, 0);
+      const pay = list.reduce((s, e) => s + (e.hours * e.rate), 0);
+      const span = list.length
+        ? list.map(e => (e.startTime && e.endTime) ? `${e.startTime}–${e.endTime}` : `${e.hours}h`).join(', ')
+        : '—';
+
+      tableRows += `
+        <tr>
+          <td><strong>${String(day).padStart(2, '0')}.${String(m + 1).padStart(2, '0')}</strong> <span class="weekday-tag">${wd}</span></td>
+          <td class="${list.length ? '' : 'empty-cell'}">${span}</td>
+          <td class="${h ? '' : 'empty-cell'}">${h ? formatHours(h) : '—'}</td>
+          <td class="${pay ? 'pay-cell' : 'empty-cell'}">${pay ? formatMoney(pay) : '—'}</td>
+        </tr>
+      `;
+    }
+
+    document.getElementById('report-sheet-content').innerHTML = `
+      <div class="report-top">
+        <div>
+          <div class="report-company">ROBOLUTION</div>
+          ${employeeLine}
+          <div class="report-meta">Karta godzinowa • ${monthName}</div>
+        </div>
+        <div class="report-meta" style="text-transform:none; text-align:right;">
+          Wygenerowano: ${generatedDate}
+        </div>
+      </div>
+
+      <div class="report-kpis">
+        <div class="report-kpi">
+          <div class="report-kpi-label">Suma dni pracy</div>
+          <div class="report-kpi-val">${workedDays} ${workedDays === 1 ? 'dzień' : 'dni'}</div>
+        </div>
+        <div class="report-kpi">
+          <div class="report-kpi-label">Łącznie godzin</div>
+          <div class="report-kpi-val">${formatHours(totalH)}</div>
+        </div>
+        <div class="report-kpi">
+          <div class="report-kpi-label">Średnia dziennie</div>
+          <div class="report-kpi-val">${formatHours(avgDailyHours)}</div>
+        </div>
+        <div class="report-kpi">
+          <div class="report-kpi-label">Kwota do rozliczenia</div>
+          <div class="report-kpi-val pay-cell">${formatMoney(totalMoney)}</div>
+        </div>
+      </div>
+
+      <div class="sheet-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Godziny</th>
+              <th>Czas</th>
+              <th>Kwota</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById('report-modal').classList.add('open');
+  }
+
+  function closeReportModal() {
+    document.getElementById('report-modal').classList.remove('open');
+  }
+
+  function renderAll() {
+    const { y, m, prefix, daysInMonth, monthEntries, totalH, totalMoney } = getMonthStats();
+    const monthName = currentMonth.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+
+    document.getElementById('month-label-dash').textContent = monthName;
+    document.getElementById('month-label-sheet').textContent = monthName;
+
+    document.getElementById('stat-hours').textContent = formatHours(totalH);
+    document.getElementById('stat-money').textContent = formatMoney(totalMoney);
+    document.getElementById('target-label').textContent = `${totalH.toFixed(1)} / ${settings.targetHours} h`;
+    document.getElementById('target-fill').style.width = Math.min(100, (totalH / settings.targetHours) * 100) + '%';
+
+    const tbody = document.getElementById('sheet-body');
+    let rowsHtml = '';
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${prefix}-${String(day).padStart(2, '0')}`;
+      const dObj = new Date(y, m, day);
+      const dow = dObj.getDay();
+      const isWeekend = dow === 0 || dow === 6;
+      const weekdayShort = dObj.toLocaleDateString('pl-PL', { weekday: 'short' });
+
+      const dayList = monthEntries.filter(e => e.date === iso);
+      const dayHours = dayList.reduce((s, e) => s + e.hours, 0);
+      const dayPay = dayList.reduce((s, e) => s + (e.hours * e.rate), 0);
+      const timeRange = dayList.length
+        ? dayList.map(e => (e.startTime && e.endTime) ? `${e.startTime}–${e.endTime}` : `${e.hours}h`).join(', ')
+        : '—';
+
+      rowsHtml += `
+        <tr class="${isWeekend ? 'weekend-row' : ''}">
+          <td><span class="day-badge">${String(day).padStart(2, '0')}.${String(m + 1).padStart(2, '0')}</span><span class="weekday-tag">${weekdayShort}</span></td>
+          <td class="${dayList.length ? '' : 'empty-cell'}">${timeRange}</td>
+          <td class="${dayHours ? '' : 'empty-cell'}">${dayHours ? formatHours(dayHours) : '—'}</td>
+          <td class="${dayPay ? 'pay-cell' : 'empty-cell'}">${dayPay ? formatMoney(dayPay) : '—'}</td>
+          <td><button class="btn-ghost btn-sm" onclick="openDayModal('${iso}')">${dayList.length ? 'Edytuj / +' : '+ Dopisz'}</button></td>
+        </tr>
+      `;
+    }
+
+    tbody.innerHTML = rowsHtml;
+  }
+
+  function exportCSV() {
+    const { y, m, prefix, daysInMonth, monthEntries } = getMonthStats();
+
+    let csv = 'Firma;Pracownik;Data;Dzien tygodnia;Godziny od-do;Czas pracy (h);Kwota (PLN)\n';
+    const empClean = String(settings.employeeName || '').replace(/"/g, '""');
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${prefix}-${String(day).padStart(2, '0')}`;
+      const dObj = new Date(y, m, day);
+      const wd = dObj.toLocaleDateString('pl-PL', { weekday: 'short' });
+      const list = monthEntries.filter(e => e.date === iso);
+      const h = list.reduce((s, e) => s + e.hours, 0);
+      const pay = list.reduce((s, e) => s + (e.hours * e.rate), 0);
+      const span = list.map(e => (e.startTime && e.endTime) ? `${e.startTime}-${e.endTime}` : `${e.hours}h`).join(' / ');
+
+      csv += `Robolution;"${empClean}";${iso};${wd};${span};${String(h.toFixed(2)).replace('.', ',')};${pay.toFixed(2).replace('.', ',')}\n`;
+    }
+
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `robolution_karta_godzinowa_${prefix}.csv`;
+    a.click();
+  }
+
+  function syncSettingsInputs() {
+    document.getElementById('s-employee').value = settings.employeeName || '';
+    document.getElementById('s-rate').value = settings.rate;
+    document.getElementById('s-target').value = settings.targetHours;
+    document.getElementById('s-remind').value = settings.remindMinutes;
+  }
+
+  function saveSettings() {
+    settings.employeeName = document.getElementById('s-employee').value.trim();
+    settings.rate = Number(document.getElementById('s-rate').value || 40);
+    settings.targetHours = Number(document.getElementById('s-target').value || 160);
+    settings.remindMinutes = Number(document.getElementById('s-remind').value || 0);
+    saveAll();
+    renderAll();
+    alert('Ustawienia zapisane.');
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name === 'settings') updateBackupInfo();
+  }
+
+  syncSettingsInputs();
+  updateBackupInfo();
+  renderTimerButtons();
+  updateTimerUI();
+  renderAll();
+  setInterval(updateTimerUI, 1000);
+</script>
+</body>
+</html>
