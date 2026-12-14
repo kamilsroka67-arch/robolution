@@ -419,12 +419,15 @@
     </div>
   </div>
 
-  <!-- TAB 1: REJESTR -->
+  <!-- TAB 1: REJESTR (MENU GŁÓWNE) -->
   <div id="view-dashboard" class="view active">
     <div class="card timer-box">
       <div class="timer-status" id="timer-status">Gotowy do pracy</div>
       <div class="timer-display" id="timer-display">00:00:00</div>
       <div class="btn-row" id="timer-controls"></div>
+      <div style="margin-top:10px;">
+        <button class="btn-brand" onclick="openReportModal()">Generuj ewidencję pracy</button>
+      </div>
     </div>
 
     <div class="card">
@@ -451,7 +454,7 @@
         <div class="progress-bar"><div class="progress-fill" id="target-fill"></div></div>
       </div>
       <div style="margin-top:14px;">
-        <button class="btn-brand" onclick="openDayModal(todayIso())">+ Dopisz godziny (gdy zapomnisz włączyć stoper)</button>
+        <button class="btn-ghost" onclick="openDayModal(todayIso())">+ Dopisz godziny (gdy zapomnisz włączyć stoper)</button>
       </div>
     </div>
   </div>
@@ -575,7 +578,7 @@
 <div id="report-modal" class="modal-backdrop" onclick="if(event.target===this)closeReportModal()">
   <div class="report-modal-card">
     <div class="modal-head no-print">
-      <div class="modal-title">Podgląd raportu</div>
+      <div class="modal-title">Ewidencja pracy</div>
       <div class="btn-row" style="width:auto; gap:8px;">
         <button class="btn-brand btn-sm" onclick="window.print()">Drukuj / PDF</button>
         <button class="close-x" onclick="closeReportModal()">Zamknij</button>
@@ -1058,7 +1061,7 @@
         <div>
           <div class="report-company">ROBOLUTION</div>
           ${employeeLine}
-          <div class="report-meta">Karta godzinowa • ${monthName}</div>
+          <div class="report-meta">Ewidencja pracy • ${monthName}</div>
         </div>
         <div class="report-meta" style="text-transform:none; text-align:right;">
           Wygenerowano: ${generatedDate}
